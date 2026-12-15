@@ -135,6 +135,19 @@
   if (document.readyState === "complete") setTimeout(measure, 0);
   else window.addEventListener("load", () => setTimeout(measure, 0), { once: true });
 
+  const copy = document.querySelector("[data-copy]");
+  if (copy) {
+    const text = copy.querySelector("[data-copy-label]");
+    const original = text.textContent;
+    let timer;
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.copy); } catch { return; }
+      text.textContent = "Kopiert!";
+      clearTimeout(timer);
+      timer = setTimeout(() => { text.textContent = original; }, 2000);
+    });
+  }
+
   const form = document.querySelector("[data-form]");
   if (form && window.fetch) {
     form.noValidate = true;
