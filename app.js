@@ -178,7 +178,7 @@
       const invalid = fields.filter((f) => !check(f));
       if (invalid.length) { invalid[0].querySelector("input, textarea, select").focus(); return; }
       const data = Object.fromEntries(new FormData(form));
-      if (data._honeypot) { form.reset(); say("Danke! Ihre Nachricht ist bei uns angekommen.", false); return; }
+      if (data._honeypot) { form.reset(); say("Danke! Ihre Nachricht ist angekommen.", false); return; }
       submit.disabled = true;
       submit.textContent = "Wird gesendet …";
       say("", false);
@@ -191,9 +191,9 @@
         const body = await res.json().catch(() => ({}));
         if (!res.ok || body.ok === false) throw new Error();
         form.reset();
-        say("Danke! Ihre Nachricht ist bei uns angekommen.", false);
+        say("Danke! Ihre Nachricht ist angekommen.", false);
       } catch {
-        say("Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@media-star-agency.de.", true);
+        say("Das hat leider nicht geklappt. Bitte schreiben Sie direkt an info@media-star-agency.de.", true);
       } finally {
         submit.disabled = false;
         submit.textContent = "Nachricht senden";
@@ -212,7 +212,7 @@
       opts.forEach((o, j) => { o.setAttribute("aria-checked", String(i === j)); o.tabIndex = i === j ? 0 : -1; });
       sw.style.setProperty("--i", i);
       viewer.classList.add("is-loading");
-      frame.src = `muster/${site}/${pkg}/index.html`;
+      frame.contentWindow.location.replace(`muster/${site}/${pkg}/index.html`);
     };
     frame.addEventListener("load", () => viewer.classList.remove("is-loading"));
     document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {

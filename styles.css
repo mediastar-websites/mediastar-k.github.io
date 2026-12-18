@@ -34,6 +34,7 @@ a:active { opacity: 0.8; }
 .bar__links .bar__cta { padding-inline: var(--space-sm); border: 1px solid color-mix(in oklab, var(--color-star) 75%, transparent); border-radius: 999px; color: var(--color-ink); }
 .bar__links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-star); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .bar__links .bar__cta[aria-current="page"] { text-decoration: none; background: color-mix(in oklab, var(--color-star) 22%, transparent); }
+.bar__links .bar__quiet:not(:hover):not([aria-current="page"]) { color: color-mix(in oklab, var(--color-star) 35%, color-mix(in oklab, var(--color-ink) 70%, transparent)); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-xl); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; font-size: var(--text-md); text-decoration: none; transition: background-color var(--dur-short) ease, transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: color-mix(in oklab, var(--color-accent) 86%, transparent); text-decoration: none; }
